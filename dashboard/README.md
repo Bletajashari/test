@@ -7,7 +7,7 @@ Live Jira dashboard for the Prod sprint board (board 1282 on megatron.atlassian.
 
 ## Data
 
-Every viewer's browser queries Jira live through their own claude.ai **Atlassian** connector
+Every viewer's browser queries Jira live through their own claude.ai **Atlassian MCP** connector (Atlassian's v2 server, `view: "full"`)
 (tool `searchJiraIssuesUsingJql`, cloud `megatron.atlassian.net`). Nothing is stored in this repo.
 
 | Dataset | JQL |
@@ -17,7 +17,7 @@ Every viewer's browser queries Jira live through their own claude.ai **Atlassian
 | `backlog` | `project in (IP, IR, CR) AND statusCategory != Done` |
 | `stale` | `project in (IP, IR, CR) AND statusCategory != Done AND updated <= -60d` |
 | `excluded` | `project in (IP, IR, CR) AND (summary ~ "AI" OR text ~ "\"Applied Intuition\"")` — keys removed from every tab |
-| `testing` | `project in (IP, IR, CR) AND status in ("Ready for Test", "Ready to Test", "Testing", "Needs Client Test", "Ready for Promotion")` |
+| `testing` | `project in (IP, IR, CR) AND status in ("Ready for Test", "Testing", "Needs Client Test", "Ready for Promotion")` |
 
 The sprint field on this site is `customfield_10021`; tickets are kept when their latest sprint is on board 1282.
 

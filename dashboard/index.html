@@ -354,7 +354,7 @@
       }
       const rows = nodes.map((n) => {
         const f = n.fields || {};
-        const sp = (f.customfield_10021 || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
+        const sp = (f.customfield_10021 || (Object.values(f.customFields || {}).find((c) => c && c.id === 'customfield_10021') || {}).value || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
         return {
           key: n.key,
           summary: f.summary || '',
@@ -439,7 +439,7 @@
           const cat = other && other.fields && other.fields.status && other.fields.status.statusCategory && other.fields.status.statusCategory.key;
           if (other && cat !== 'done') blockers.push(other.key);
         }
-        const sp = (f.customfield_10021 || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
+        const sp = (f.customfield_10021 || (Object.values(f.customFields || {}).find((c) => c && c.id === 'customfield_10021') || {}).value || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
         return {
           key: n.key,
           summary: f.summary || '',
@@ -503,7 +503,7 @@
       }
       const rows = nodes.map((n) => {
         const f = n.fields || {};
-        const sp = (f.customfield_10021 || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
+        const sp = (f.customfield_10021 || (Object.values(f.customFields || {}).find((c) => c && c.id === 'customfield_10021') || {}).value || []).slice().sort((a, b) => String(a.startDate || '').localeCompare(String(b.startDate || ''))).pop() || {};
         return {
           key: n.key,
           summary: f.summary || '',
