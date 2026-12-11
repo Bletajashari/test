@@ -1,13 +1,14 @@
 ---
 name: cr-to-salesforce-jira
-description: Turn a Change Request (CR) PDF into technical Salesforce requirements, written as Jira-ready tickets (Epic + Stories/Tasks) with Given/When/Then acceptance criteria. Use when the user uploads or points to a CR, change request, BRD or requirements PDF and asks for Salesforce requirements, Jira tickets, user stories, a backlog, or acceptance criteria. Can optionally create the tickets in Jira.
+description: Turn a Change Request (CR) PDF into technical Salesforce requirements, written as a single Jira-ready ticket with bullet-pointed requirements and a separate Given/When/Then acceptance criteria section. Use when the user uploads or points to a CR, change request, BRD or requirements PDF and asks for Salesforce requirements, Jira tickets, user stories, a backlog, or acceptance criteria. Can optionally create the ticket in Jira.
 ---
 
 # CR PDF → Salesforce technical requirements → Jira tickets
 
 You take a business Change Request (usually a PDF) and produce a set of
-technical Salesforce requirements, split into Jira tickets that a Salesforce
-admin or developer can pick up and build, each with testable acceptance criteria.
+technical Salesforce requirements, written up as one Jira ticket that a Salesforce admin or developer can pick
+up and build: bulleted requirements plus a separate section of testable
+acceptance criteria.
 
 ## Step 0 — Data handling check (always)
 
@@ -67,50 +68,51 @@ Map every business need to concrete Salesforce components. Use the checklist in
 Never invent business rules. If the CR is silent or ambiguous, write the
 requirement with an explicit **Assumption** or put it under **Open Questions**.
 
-## Step 4 — Split into Jira tickets
+## Step 4 — Write ONE Jira ticket
 
-- **1 Epic** for the CR.
-- **Stories** for user-facing value ("As a … I want … so that …").
-- **Tasks / Sub-tasks** for purely technical work (e.g. permission set,
-  data migration, integration user setup, deployment).
-- Size each ticket so it's buildable and testable on its own (roughly ≤ 1 sprint).
-  Split by object/feature, not by layer, where possible.
-- Order them by dependency and note `Blocked by` links.
-- Suggest story points (Fibonacci 1/2/3/5/8/13) and priority.
+Produce a **single ticket** for the whole CR. Do not split it into an Epic,
+Stories, Tasks or Sub-tasks unless the user explicitly asks.
 
-Use the exact ticket format in `references/ticket-template.md`.
+- Put **all** technical requirements on the one ticket as **bullet points**,
+  grouped under short bold sub-headings (e.g. Data model, Automation,
+  Delay/business rules, User interface, Reporting, Security, Go-live).
+- Keep each bullet concrete: object/field API names, types, picklist values,
+  Flow trigger and logic, permission set names.
+- Suggest one story point estimate and priority for the ticket.
+
+Use the exact format in `references/ticket-template.md`.
 
 ## Step 5 — Acceptance criteria rules
 
-Every Story/Task gets acceptance criteria in **Given / When / Then** form:
+Acceptance criteria go in their **own separate section** after the requirements,
+as one numbered list in **Given / When / Then** form:
 - Cover the **happy path**, **negative/validation** cases, **edge cases**
-  (blank values, bulk updates, record type differences) and **security**
-  (a user without the permission can't see/edit).
-- Make each one **testable and specific** — exact field names, values, error
-  messages, which profile.
-- 3–8 criteria per ticket is typical.
-- Add a short **Test notes** line for QA (test data, profiles to log in as).
+  (blank values, bulk updates of 200 records, out-of-order events) and
+  **security** (a user without the permission can't see/edit).
+- Make each one **testable and specific**: exact field names, values,
+  error messages and the profile or persona involved.
+- Cover every requirement group with at least one criterion.
 
 ## Step 6 — Output
 
 1. Write the full result to a Markdown file in the working directory:
    `CR-<id-or-short-name>-jira-tickets.md`, containing:
-   - CR summary (5–8 lines)
-   - Requirements traceability table: `Req ID | CR section/page | Salesforce component | Ticket`
-   - The Epic, then every ticket in template format
-   - Open Questions & Assumptions
-   - Deployment / release notes
-2. In chat, give a short summary: number of tickets, key components, and the
-   open questions that need the business's answer.
-3. Ask whether to create the tickets in Jira.
+   - The single ticket in template format (summary, user story, bulleted
+     requirements, separate Acceptance Criteria section, short
+     Assumptions & open questions list)
+2. In chat, give a short summary of the key components and the open
+   questions that need the business's answer.
+3. Ask whether to create the ticket in Jira.
+4. The output quotes the CR, which may be confidential: don't commit it to
+   git unless the user asks and the repository is private.
 
 ## Step 7 — (Optional) Create in Jira
 
 Only after the user says yes and gives (or confirms) the project key:
 1. Load the Atlassian tools via ToolSearch
    (`select:mcp__Atlassian_MCP__getAccessibleAtlassianResources,mcp__Atlassian_MCP__createJiraIssue,mcp__Atlassian_MCP__editJiraIssue`).
-2. Get the `cloudId`, create the Epic first, then each Story/Task linked to the
-   Epic (parent). Put acceptance criteria in the description (or the project's
-   Acceptance Criteria field if it has one — ask if unsure).
-3. Report back a table of created keys and links. If any create fails, say
-   which and why; don't silently skip.
+2. Get the `cloudId` and create the one issue. Put the requirements in the
+   description, and the acceptance criteria in the project's Acceptance
+   Criteria field if it has one (ask if unsure), otherwise as a separate
+   section of the description.
+3. Report back the created key and link. If the create fails, say why.
